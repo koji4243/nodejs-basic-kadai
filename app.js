@@ -59,17 +59,18 @@ app.put('/todos/:id', async (req, res) => {
 });
 // ユーザーの削除(delete)
 app.delete('/todos/:id', async (req, res) => {
-    const { title, priority, status } = req.body;
-    try { // UPDATE文を実行し、結果をJSON形式で取得
+    console.log('params:', req.params);
+    console.log('body:', req.body)
+    try {
         const result = await executeQuery(
-            'DELETE FROM todos title = ?, priority = ?, status = ? WHERE id = ?;',
-            [title, priority, status, req.params.id]
+            'DELETE FROM todos WHERE id = ?;',
+            [req.params.id]
         );
 
         // 1行も更新されていなければ404 Not Foundを返却
         result.affectedRows === 0
         ? res.status(404).json({ error: '削除対象のユーザーが見つかりません' })
-        : res.status(200).json({ id: req.params.id, title, priority, status });
+        : res.status(200).json({ id: req.params.id});
     } catch (err) { // エラー処理
         handleServerError(res, err, 'ユーザー削除に失敗しました');
     }
