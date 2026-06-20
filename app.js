@@ -16,14 +16,12 @@ function handleServerError(res, error, message = 'サーバーエラー') {
 
 app.post('/todos', async(req, res) => {
     const { title, priority, status } = req.body;
-    console.log(req.body);
-    console.log({ title, priority, status });
     try{
             const result = await executeQuery(
-                'INSERT INTO todos (title, priority, status) VALUES (?, ?, ?);',
-                [title, priority, status]
+                'INSERT INTO todos (title, priority) VALUES (?, ?);',
+                [title, priority]
             );
-    res.status(201).json({ id: result.insertId, title, priority, status });
+    res.status(201).json({ id: result.insertId, title, priority});
 
     }catch(err){
         handleServerError(res, err, 'ユーザー追加に失敗しました');
@@ -59,8 +57,6 @@ app.put('/todos/:id', async (req, res) => {
 });
 // ユーザーの削除(delete)
 app.delete('/todos/:id', async (req, res) => {
-    console.log('params:', req.params);
-    console.log('body:', req.body)
     try {
         const result = await executeQuery(
             'DELETE FROM todos WHERE id = ?;',
